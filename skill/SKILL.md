@@ -29,7 +29,9 @@ handful of tool calls.
    `head -n 40`), then read exactly the window you need.
 3. **Externalize state.** Objective, plan, decisions, exact paths and verification
    results live in `.context/BRIEF.md`. The window holds pointers, the disk holds facts.
-4. **Compact early.** Around 55% of the window: refresh the brief, then compact.
+4. **Compact early, offload the brief.** Around 55% of the window dispatch the
+   `brief-writer` subagent — Claude Code: `Task(subagent_type: "brief-writer", prompt: "<task> | transcript: <path>")`,
+   pinned to sonnet — then compact. Do not write the brief yourself on the expensive model.
    Do not wait for automatic compaction at the edge.
 5. **Brief, not narrative.** No chat history, no restated code, no reasoning already
    applied. Dead ends are listed so they are not re-walked.
