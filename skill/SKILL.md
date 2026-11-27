@@ -15,6 +15,12 @@ compactions that hold accuracy are forward briefs, not summaries.
 Always. The rules cost one line each and pay for themselves once a task exceeds a
 handful of tool calls.
 
+## When to Use
+
+- A task will exceed a handful of tool calls, or the window is already past half.
+- Before dumping a large file or a long command output into the conversation.
+- The user says /compact, "running out of context", or asks about token cost.
+
 ## Rules
 
 1. **One action per turn.** One tool call, then read the result and decide. Batch
