@@ -62,6 +62,21 @@ never block a tool), the `PreCompact` seam, and the "the folder holds the contex
 agent holds pointers" model. If you run herds, keep both — they do not collide, the
 hook matchers differ.
 
+## The brief is written by a subagent, not by the expensive model
+
+Claude Code gets a `brief-writer` agent (`~/.claude/agents/brief-writer.md`) pinned to
+`model: sonnet` with `acceptEdits`, restricted to Read/Grep/Bash/Write. At the 55 % mark
+the pressure hook hands the main agent the exact dispatch:
+
+```
+Task(subagent_type: "brief-writer", prompt: "<task> | transcript: <path>")
+```
+
+The subagent reads the transcript on its own budget, writes `.context/BRIEF.md`, returns
+one path. The main model spends ~20 tokens instead of reading back its own history, and
+the brief is written by a model that costs a fraction of the orchestrator. The main agent
+then compacts and continues from the file.
+
 ## Tradeoff
 
 Short context truncates whatever is not written down. One long read with no

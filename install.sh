@@ -42,6 +42,7 @@ if [ "$UNINSTALL" -eq 1 ]; then
   done
   rm -f "$CLAUDE_DIR/hooks"/sc-*.sh "$CLAUDE_DIR/hooks"/sc-*.js \
         "$CLAUDE_DIR/hooks/rules.md" "$CLAUDE_DIR/hooks/brief.md" \
+        "$CLAUDE_DIR/agents/brief-writer.md" \
         "$OPENCODE_DIR/plugins/short-context.js"
   rm -rf "$CLAUDE_DIR/skills/short-context"
   rmdir "$CLAUDE_DIR/skills" 2>/dev/null || true
@@ -52,10 +53,11 @@ fi
 # ---------------------------------------------------------------- claude
 if [ "$DO_CLAUDE" -eq 1 ]; then
   need jq
-  mkdir -p "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/skills/short-context"
+  mkdir -p "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/skills/short-context" "$CLAUDE_DIR/agents"
   install -m 0755 "$REPO/claude/hooks/sc-session.sh"   "$CLAUDE_DIR/hooks/sc-session.sh"
   install -m 0755 "$REPO/claude/hooks/sc-precompact.sh" "$CLAUDE_DIR/hooks/sc-precompact.sh"
   install -m 0755 "$REPO/claude/hooks/sc-pressure.js"  "$CLAUDE_DIR/hooks/sc-pressure.js"
+  install -m 0644 "$REPO/claude/agents/brief-writer.md" "$CLAUDE_DIR/agents/brief-writer.md"
   install -m 0644 "$REPO/lib/rules.md" "$CLAUDE_DIR/hooks/rules.md"
   install -m 0644 "$REPO/lib/brief.md" "$CLAUDE_DIR/hooks/brief.md"
   install -m 0644 "$REPO/skill/SKILL.md" "$CLAUDE_DIR/skills/short-context/SKILL.md"

@@ -103,13 +103,14 @@ process.stdin.on('end', () => {
     fs.writeFileSync(statePath, JSON.stringify(state));
 
     const left = WINDOW - used;
+    const via = `Task(subagent_type: "brief-writer", prompt: "<task> | transcript: ${transcript}")`;
     let msg;
     if (level === 'warn') {
-      msg = `context ${used} of ${WINDOW} tokens (${pct}%). Refresh .context/BRIEF.md now with objective, next step, plan, completion criteria, paths and dead ends — then /compact before the window fills.`;
+      msg = `context ${used} of ${WINDOW} tokens (${pct}%). Dispatch the brief-writer subagent now — ${via} — then /compact before the window fills.`;
     } else if (level === 'high') {
-      msg = `context ${used} of ${WINDOW} tokens (${pct}%, ~${left} left). Stop opening new ground. Finish the current action, update .context/BRIEF.md (skeleton at ${brief}), then /compact.`;
+      msg = `context ${used} of ${WINDOW} tokens (${pct}%, ~${left} left). Stop opening new ground. Finish the current action, dispatch the brief-writer subagent — ${via} — then /compact.`;
     } else {
-      msg = `context ${used} of ${WINDOW} tokens (${pct}%). Compact now: write .context/BRIEF.md and run /compact before the next large read. Anything not in that file is lost.`;
+      msg = `context ${used} of ${WINDOW} tokens (${pct}%). Compact now: dispatch the brief-writer subagent — ${via} — and /compact before the next large read. Anything not in .context/BRIEF.md is lost.`;
     }
 
     process.stdout.write(JSON.stringify({

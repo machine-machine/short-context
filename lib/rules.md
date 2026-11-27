@@ -20,8 +20,12 @@ Findings encoded here:
    `head -n 40`), then read exactly the window needed. Pointers over pastes.
 3. **Externalize state.** Plan, decisions, exact paths and verification results live in
    `.context/BRIEF.md`. The window holds the pointer; the disk holds the facts.
-4. **Compact early.** At ~55% of the window: refresh `BRIEF.md`, then `/compact`.
-   Do not wait for the automatic compaction at the edge of the window.
+4. **Compact early, offload the brief.** At ~55% of the window dispatch the
+   `brief-writer` subagent (Task, runs on sonnet, costs none of your window):
+   `Task(subagent_type: "brief-writer", prompt: "<task> | transcript: <path>")`.
+   It writes `.context/BRIEF.md` from the transcript. Then `/compact`.
+   Do not wait for the automatic compaction at the edge of the window, and do not
+   write the brief yourself if the subagent is available.
 5. **Brief, not narrative.** The brief contains only what the *next* stretch needs —
    no chat history, no restated code, no reasoning already applied. Dead ends are
    listed so they are not re-walked.
